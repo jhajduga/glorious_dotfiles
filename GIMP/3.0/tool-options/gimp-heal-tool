@@ -1,0 +1,12 @@
+# GIMP gimp-heal-tool options
+
+(foreground
+    (color "HSVA float" 16 "\374\52\133\77\340Fy\77\253\300\71\77\0\0\200\77" 0))
+(brush "2. Hardness 100")
+(dynamics "Pressure Size")
+(pattern "Pine")
+(palette "Standard")
+(brush-size 26)
+(brush-aspect-ratio -0.10000000000000001)
+
+# end of gimp-heal-tool options

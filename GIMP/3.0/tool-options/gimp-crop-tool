@@ -1,0 +1,9 @@
+# GIMP gimp-crop-tool options
+
+(aspect-denominator 108)
+(aspect-numerator 231)
+(foreground
+    (color "HSVA float" 16 "\374\52\133\77\340Fy\77\253\300\71\77\0\0\200\77" 0))
+(pattern "Pine")
+
+# end of gimp-crop-tool options

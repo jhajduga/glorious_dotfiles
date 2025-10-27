@@ -1,0 +1,197 @@
+<?xml version="1.1" encoding="UTF-8"?>
+
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="array">
+    <value type="int" value="1"/>
+    <property name="dark-mode" type="bool" value="true"/>
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="p=6;x=2360;y=27"/>
+      <property name="length" type="double" value="100"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="icon-size" type="uint" value="24"/>
+      <property name="size" type="uint" value="42"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="14"/>
+        <value type="int" value="1"/>
+        <value type="int" value="23"/>
+        <value type="int" value="26"/>
+        <value type="int" value="25"/>
+        <value type="int" value="24"/>
+        <value type="int" value="9"/>
+        <value type="int" value="27"/>
+        <value type="int" value="28"/>
+        <value type="int" value="29"/>
+        <value type="int" value="30"/>
+        <value type="int" value="19"/>
+        <value type="int" value="3"/>
+        <value type="int" value="7"/>
+        <value type="int" value="4"/>
+        <value type="int" value="5"/>
+        <value type="int" value="21"/>
+        <value type="int" value="18"/>
+        <value type="int" value="6"/>
+        <value type="int" value="8"/>
+        <value type="int" value="10"/>
+        <value type="int" value="11"/>
+        <value type="int" value="31"/>
+        <value type="int" value="12"/>
+        <value type="int" value="13"/>
+        <value type="int" value="16"/>
+      </property>
+      <property name="enable-struts" type="bool" value="true"/>
+      <property name="leave-opacity" type="uint" value="50"/>
+      <property name="output-name" type="string" value="Primary"/>
+      <property name="mode" type="uint" value="0"/>
+      <property name="nrows" type="uint" value="1"/>
+      <property name="background-style" type="uint" value="0"/>
+      <property name="enter-opacity" type="uint" value="90"/>
+      <property name="border-width" type="uint" value="4"/>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-3" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-4" type="string" value="pager">
+      <property name="rows" type="uint" value="2"/>
+      <property name="miniature-view" type="bool" value="true"/>
+      <property name="wrap-workspaces" type="bool" value="true"/>
+      <property name="numbering" type="bool" value="true"/>
+      <property name="workspace-scrolling" type="bool" value="true"/>
+    </property>
+    <property name="plugin-5" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+      <property name="expand" type="bool" value="false"/>
+    </property>
+    <property name="plugin-6" type="string" value="systray">
+      <property name="square-icons" type="bool" value="true"/>
+      <property name="known-legacy-items" type="array">
+        <value type="string" value="50 nieprzeczytanych wiadomości&#xA;odebrane: 50"/>
+        <value type="string" value="aplet networkmanager"/>
+        <value type="string" value="40 nieprzeczytanych wiadomości&#xA;odebrane: 40"/>
+        <value type="string" value="3 nieprzeczytane wiadomości&#xA;odebrane: 3"/>
+        <value type="string" value="remmina"/>
+        <value type="string" value="rainlendar"/>
+        <value type="string" value="betterbird"/>
+        <value type="string" value="12 nieprzeczytanych wiadomości&#xA;odebrane: 12"/>
+        <value type="string" value="nawiązano ethernetowe połączenie sieciowe „połączenie przewodowe 1”&#xA;nawiązano połączenie vpn"/>
+        <value type="string" value="gg"/>
+        <value type="string" value="system-config-printer"/>
+        <value type="string" value="teams"/>
+        <value type="string" value="nawiązano ethernetowe połączenie sieciowe „połączenie przewodowe 1”"/>
+        <value type="string" value="pamac-tray"/>
+        <value type="string" value="żądanie ethernetowego adresu sieciowego dla „połączenie przewodowe 1”…"/>
+        <value type="string" value="ethernet network connection “wired connection 1” active"/>
+        <value type="string" value="firewall-applet"/>
+        <value type="string" value=""/>
+      </property>
+      <property name="known-items" type="array">
+        <value type="string" value="SimplySign Desktop"/>
+        <value type="string" value="obs"/>
+        <value type="string" value="zoom"/>
+        <value type="string" value="remmina-icon"/>
+        <value type="string" value="QOpenVPN"/>
+        <value type="string" value="Betterbird-systray-icon"/>
+        <value type="string" value="birdtray"/>
+        <value type="string" value="chrome_status_icon_1"/>
+        <value type="string" value="Microsoft Teams - Preview1"/>
+        <value type="string" value="firewall-applet"/>
+      </property>
+      <property name="single-row" type="bool" value="false"/>
+      <property name="hide-new-items" type="bool" value="false"/>
+      <property name="icon-size" type="int" value="0"/>
+    </property>
+    <property name="plugin-8" type="string" value="pulseaudio">
+      <property name="enable-keyboard-shortcuts" type="bool" value="true"/>
+      <property name="show-notifications" type="bool" value="true"/>
+      <property name="known-players" type="string" value="BeeperTexts;firefox;spotify"/>
+    </property>
+    <property name="plugin-10" type="string" value="notification-plugin"/>
+    <property name="plugin-11" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-12" type="string" value="clock">
+      <property name="mode" type="uint" value="2"/>
+      <property name="tooltip-format" type="string" value="%A %d %B %Y"/>
+      <property name="show-week-numbers" type="bool" value="true"/>
+      <property name="digital-date-format" type="string" value="%a, %d %b %Y"/>
+      <property name="digital-time-format" type="string" value="%T"/>
+      <property name="digital-date-font" type="string" value="Bookerly Bold 12"/>
+      <property name="digital-time-font" type="string" value="Bookerly Bold 12"/>
+    </property>
+    <property name="plugin-13" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-14" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+      <property name="expand" type="bool" value="false"/>
+    </property>
+    <property name="plugin-23" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+      <property name="expand" type="bool" value="false"/>
+    </property>
+    <property name="plugin-24" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="17329953093.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-25" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="17490253151.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-26" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="17490253282.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-27" type="string" value="separator">
+      <property name="style" type="uint" value="1"/>
+      <property name="expand" type="bool" value="false"/>
+    </property>
+    <property name="plugin-28" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-29" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-30" type="string" value="separator"/>
+    <property name="plugin-7" type="string" value="xfce4-clipman-plugin"/>
+    <property name="notes" type="empty">
+      <property name="global" type="empty">
+        <property name="version" type="string" value="1.12.0"/>
+      </property>
+    </property>
+    <property name="plugin-18" type="string" value="screenshooter"/>
+    <property name="plugin-19" type="string" value="docklike"/>
+    <property name="plugin-16" type="string" value="showdesktop">
+      <property name="show-on-hover" type="bool" value="true"/>
+    </property>
+    <property name="plugin-21" type="string" value="windowmenu">
+      <property name="style" type="uint" value="0"/>
+      <property name="workspace-actions" type="bool" value="true"/>
+    </property>
+    <property name="plugin-31" type="string" value="thunar-tpa"/>
+    <property name="plugin-1" type="string" value="whiskermenu">
+      <property name="recent" type="array">
+        <value type="string" value="gparted.desktop"/>
+        <value type="string" value="notion-calendar-electron.desktop"/>
+        <value type="string" value="org.manjaro.pamac.manager.desktop"/>
+        <value type="string" value="teams.desktop"/>
+        <value type="string" value="onlyoffice-desktopeditors.desktop"/>
+        <value type="string" value="grub-customizer.desktop"/>
+        <value type="string" value="octopi.desktop"/>
+        <value type="string" value="octopi-cachecleaner.desktop"/>
+        <value type="string" value="lstopo.desktop"/>
+        <value type="string" value="mailspring.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-9" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="17508574792.desktop"/>
+      </property>
+    </property>
+  </property>
+</channel>

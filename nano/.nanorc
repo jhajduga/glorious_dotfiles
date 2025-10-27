@@ -1,0 +1,69 @@
+## =========================
+##  ~/.nanorc — stable & portable
+## =========================
+
+## ---- UI / ergonomia ----
+set linenumbers
+set constantshow
+set indicator              # jeśli Twoje nano wspiera; w razie czego nie szkodzi
+set softwrap
+set atblanks
+set tabsize 4
+set tabstospaces
+set smarthome
+set mouse
+set positionlog
+set historylog
+
+## ---- bezpieczeństwo / pliki ----
+set backup
+set backupdir "/home/jackie/.local/share/nano/backups"
+set trimblanks
+set casesensitive
+set magic
+
+## ---- kolory interfejsu (tylko nazwy, bez #hex) ----
+set titlecolor brightwhite,normal
+set statuscolor brightwhite,blue
+set errorcolor brightwhite,red
+set selectedcolor black,yellow
+set scrollercolor cyan
+set stripecolor ,black
+set numbercolor brightcyan
+set functioncolor white
+set keycolor brightmagenta
+set spotlightcolor black,brightyellow
+
+## ---- dopasowywanie nawiasów ----
+set matchbrackets "(<[{)>]}"
+
+## ---- widoczność białych znaków (2 znaki: spacja i tab) ----
+set whitespace "·»"
+
+## ---- skróty klawiszowe ----
+bind ^S savefile main
+bind M-S savefile main
+bind ^Q exit main
+bind ^E execute main
+bind ^Y redo main
+bind ^Z undo main
+bind ^F whereis main
+bind M-N findnext main
+bind M-P findprevious main
+bind M-I speller main
+bind M-G formatter main
+bind M-F linter main
+bind M-3 comment main      # działa, gdy składnia ma 'comment "... "' zdefiniowane
+
+
+## ---- Speller (PL/EN) ----
+set speller "aspell -x -c --lang=pl"
+# alternatywnie:
+# set speller "hunspell -d pl_PL,en_US"
+
+## Żeby działała kolejna - poniższa - linijka, UŻYJ:
+## git clone https://github.com/scopatz/nanorc ~/.nano/nanorc-pack
+## echo 'include "~/.nano/nanorc-pack/*.nanorc"' >> ~/.nanorc
+
+
+include "~/.nano/nanorc-pack/*.nanorc"

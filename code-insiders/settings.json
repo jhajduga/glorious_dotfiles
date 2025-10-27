@@ -1,0 +1,88 @@
+{
+    "python.defaultInterpreterPath": "/bin/python",
+    "workbench.iconTheme": "a-file-icon-vscode",
+    "workbench.productIconTheme": "a-file-icon-vscode-product-icon-theme",
+    "workbench.colorTheme": "Catppuccin Mocha",
+    "indentRainbow.colors": [
+        "rgba(255,255,64,0.11)",
+        "rgba(127,255,127,0.11)",
+        "rgba(255,127,255,0.11)",
+        "rgba(79,236,236,0.11)"
+    ],
+    "editor.formatOnPaste": false,
+    "editor.formatOnSave": false,
+    "editor.formatOnType": false,
+    "C_Cpp.intelliSenseEngine": "endabled",
+    "files.autoSave": "afterDelay",
+    "git.autofetch": true,
+    "security.workspace.trust.untrustedFiles": "open",
+    "terminal.integrated.inheritEnv": false,
+    "C_Cpp.clang_format_fallbackStyle": "file",
+    "C_Cpp.clang_format_path": "/usr/bin/clang-format",
+    "path-intellisense.mappings": {},
+    "cmake.showConfigureWithDebuggerNotification": false,
+    "[markdown]": {
+        "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
+    },
+    "rust-analyzer.hover.maxSubstitutionLength": 20,
+    "flake8.args": [
+        "\"python.linting.flake8Args\": [     \"--max-line-length=240\",     \"--ignore=E501,E402,F841,F401,E302,E305\", ],"
+    ],
+    "go.toolsManagement.autoUpdate": true,
+
+    "latex-workshop.bibtex-fields.sort.enabled": true,
+    "latex-workshop.intellisense.package.unusual": true,
+
+    "latex-workshop.linting.chktex.enabled": true,
+    "latex-workshop.linting.chktex.exec.args": [
+        "-wall",
+        "-n13",
+        "-n32",
+        "-n36",
+        "-q"
+    ],
+
+    "latex-workshop.latex.tools": [
+        {
+        "name": "xelatex",
+        "command": "xelatex",
+        "args": [
+            "-synctex=1",
+            "-interaction=nonstopmode",
+            "-file-line-error",
+            "%DOC%"
+        ]
+        },
+        {
+        "name": "biber",
+        "command": "biber",
+        "args": ["%DOCFILE%"]
+        }
+    ],
+
+    "latex-workshop.latex.recipes": [
+        {
+        "name": "XeLaTeX → Biber → XeLaTeX ×2",
+        "tools": ["xelatex", "biber", "xelatex", "xelatex"]
+        }
+    ],
+
+    "latex-workshop.latex.recipe.default": "XeLaTeX → Biber → XeLaTeX ×2",
+
+    "[latex]": {
+        "editor.defaultFormatter": "James-Yu.latex-workshop"
+    },
+
+    "latex-workshop.intellisense.biblatexJSON.replace": {},
+
+    "editor.mouseWheelZoom": true,
+    "terminal.integrated.mouseWheelZoom": true,
+    "editor.minimap.maxColumn": 180,
+    "mermaidExportPro.exportStrategy": "web",
+    "mermaidExportPro.height": 4800,
+    "svg.preview.transparencyGrid": true,
+    "svg.preview.boundingBox": true,
+    "files.associations": {
+        "*.md": "markdown"
+    }
+}
