@@ -1,0 +1,40 @@
+<?xml version="1.1" encoding="UTF-8"?>
+
+<channel name="xfce4-notifyd" version="1.0">
+  <property name="theme" type="string" value="Default"/>
+  <property name="applications" type="empty">
+    <property name="known_applications" type="array">
+      <value type="string" value="blueman"/>
+      <value type="string" value="com.uploadedlobster.peek"/>
+      <value type="string" value="Firefox"/>
+      <value type="string" value="Garuda Settings Manager"/>
+      <value type="string" value="Garuda System Maintenance"/>
+      <value type="string" value="Mailspring"/>
+      <value type="string" value="nm-applet"/>
+      <value type="string" value="notify-send"/>
+      <value type="string" value="org.freedesktop.network-manager-applet"/>
+      <value type="string" value="org.kde.kdeconnect.daemon"/>
+      <value type="string" value="org.manjaro.pamac.manager"/>
+      <value type="string" value="org.manjaro.pamac.tray"/>
+      <value type="string" value="org.remmina.Remmina"/>
+      <value type="string" value="org.xfce.Thunar"/>
+      <value type="string" value="org.xfce.xfdesktop"/>
+      <value type="string" value="Package Manager"/>
+      <value type="string" value="pulseaudio-ctl"/>
+      <value type="string" value="System Config Printer Notification"/>
+      <value type="string" value="teams"/>
+      <value type="string" value="teams-for-linux"/>
+      <value type="string" value="Thunderbird"/>
+      <value type="string" value="Xfce volume control"/>
+      <value type="string" value="Xfce4-notifyd settings"/>
+      <value type="string" value="xfce4-power-manager"/>
+      <value type="string" value="xfce4-settings-helper"/>
+      <value type="string" value="xfdesktop"/>
+    </property>
+  </property>
+  <property name="log-max-size-enabled" type="bool" value="true"/>
+  <property name="show-notifications-on" type="string" value="active-monitor"/>
+  <property name="log-level" type="string" value="not-fully-shown"/>
+  <property name="log-level-apps" type="string" value="all"/>
+  <property name="notify-location" type="string" value="top-right"/>
+</channel>

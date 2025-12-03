@@ -1,71 +1,90 @@
 #!/usr/bin/env bash
+# Install dotfiles by symlinking FROM repo (REPO_ROOT) TO $HOME.
+
 set -euo pipefail
 
-REPO="$(cd "$(dirname "$0")" && pwd)"
-TS="$(date +%Y%m%d-%H%M%S)"
-HOST="$(hostname)"
-
-backup_and_link () {
-  src="$REPO/$1"        # ścieżka w repo (relatywna do REPO)
-  dest="$HOME/$2"       # docelowa w $HOME
-  mkdir -p "$(dirname "$dest")"
-  if [[ -e "$dest" || -L "$dest" ]]; then
-    cp -a -- "$dest" "${dest}.bak-${TS}" || true
-  fi
-  ln -snf -- "$src" "$dest"
-  echo "→ $dest → $src"
-}
-
-echo "== Linkowanie (wspólne) =="
-
-# Zsh / P10K
-backup_and_link "zsh/.zshrc"             ".zshrc"
-backup_and_link "zsh/.p10k.zsh"          ".p10k.zsh"
-
-# Nano
-backup_and_link "nano/.nanorc"           ".nanorc"
-# (opcjonalnie) pakiet syntaksów:
-# backup_and_link "nano/nanorc-pack"     ".nano/nanorc-pack"
-
-# Rofi
-backup_and_link "rofi/config.rasi"       ".config/rofi/config.rasi"
-backup_and_link "rofi/themes"            ".config/rofi/themes"
-
-# Git
-backup_and_link "git/.gitconfig"         ".gitconfig"
-backup_and_link "git/.gitignore_global"  ".gitignore_global"
-
-# bat / fd / rg
-backup_and_link "bat/config"             ".config/bat/config"
-backup_and_link "fd/.fdignore"           ".fdignore"
-backup_and_link "rg/.ripgreprc"          ".ripgreprc"
-
-# Kitty
-backup_and_link "kitty/kitty.conf"       ".config/kitty/kitty.conf"
-
-# VS Code - Insiders
-backup_and_link "code-insiders/settings.json"  ".config/Code - Insiders/User/settings.json"
-backup_and_link "code-insiders/keybindings.json" ".config/Code - Insiders/User/keybindings.json"
-
-# htop / mpv / yazi
-backup_and_link "htop/htoprc"            ".config/htop/htoprc"
-backup_and_link "mpv/mpv.conf"           ".config/mpv/mpv.conf"
-backup_and_link "yazi/yazi.toml"         ".config/yazi/yazi.toml"
-
-# XFCE (opcjonalnie)
-# backup_and_link "xfce4/xfconf/xfce-perchannel-xml" ".config/xfce4/xfconf/xfce-perchannel-xml"
-
-# Misc
-backup_and_link "misc/picom.conf"        ".config/picom.conf"
-backup_and_link "misc/mimeapps.list"     ".config/mimeapps.list"
-
-# Host overrides
-if [[ -d "$REPO/host.d/$HOST" ]]; then
-  echo "== Host overrides ($HOST) =="
-  while IFS= read -r -d '' f; do
-    rel="${f#"$REPO/host.d/$HOST/"}"
-    backup_and_link "host.d/$HOST/$rel" "$rel"
-  done < <(find "$REPO/host.d/$HOST" -type f -print0)
+if [ "${EUID:-$(id -u)}" -eq 0 ]; then
+    echo "[-] Do NOT run this script as root. Exiting."
+    exit 1
 fi
 
-echo "✓ Gotowe."
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=/dev/null
+source "$SCRIPT_DIR/config_map.sh"
+
+timestamp() {
+    date +"%Y%m%d-%H%M%S"
+}
+
+echo "==> Installing dotfiles from repo: $REPO_ROOT"
+echo
+
+#############################
+# FILES
+#############################
+for repo_rel in "${!FILE_MAP[@]}"; do
+    repo_path="$REPO_ROOT/$repo_rel"
+    target="${FILE_MAP[$repo_rel]}"
+
+    if [ ! -e "$repo_path" ]; then
+        echo "[SKIP] Repo file missing, cannot link: $repo_path"
+        continue
+    fi
+
+    mkdir -p "$(dirname "$target")"
+
+    # If target exists and is not a symlink to repo_path -> backup
+    if [ -e "$target" ] || [ -L "$target" ]; then
+        # If already the correct symlink, skip
+        if [ -L "$target" ]; then
+            resolved="$(readlink -f "$target" || true)"
+            if [ "$resolved" = "$repo_path" ]; then
+                echo "[OK]   File already linked: $target"
+                continue
+            fi
+        fi
+
+        backup_path="${target}.bak.$(timestamp)"
+        echo "[BACKUP] $target -> $backup_path"
+        mv "$target" "$backup_path"
+    fi
+
+    echo "[LINK] $target -> $repo_path"
+    ln -s "$repo_path" "$target"
+done
+
+#############################
+# DIRECTORIES
+#############################
+for repo_rel in "${!DIR_MAP[@]}"; do
+    repo_dir="$REPO_ROOT/$repo_rel"
+    target_dir="${DIR_MAP[$repo_rel]}"
+
+    if [ ! -d "$repo_dir" ]; then
+        echo "[SKIP] Repo directory missing, cannot link: $repo_dir"
+        continue
+    fi
+
+    mkdir -p "$(dirname "$target_dir")"
+
+    if [ -e "$target_dir" ] || [ -L "$target_dir" ]; then
+        # If already the correct symlink, skip
+        if [ -L "$target_dir" ]; then
+            resolved="$(readlink -f "$target_dir" || true)"
+            if [ "$resolved" = "$repo_dir" ]; then
+                echo "[OK]   Directory already linked: $target_dir"
+                continue
+            fi
+        fi
+
+        backup_path="${target_dir}.bak.$(timestamp)"
+        echo "[BACKUP] $target_dir -> $backup_path"
+        mv "$target_dir" "$backup_path"
+    fi
+
+    echo "[LINK] $target_dir -> $repo_dir"
+    ln -s "$repo_dir" "$target_dir"
+done
+
+echo
+echo "==> Install completed. Restart your session / terminal to apply changes."
